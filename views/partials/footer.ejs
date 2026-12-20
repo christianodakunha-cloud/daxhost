@@ -1,0 +1,58 @@
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>Dax Host</strong> — built by Dax with Express + EJS.</p>
+    <p class="muted">Bot hosting on this page is a demo workspace, not live WhatsApp hosting yet.
+    Payments are KES 50 for a whole week and are checked manually.</p>
+  </footer>
+
+  <nav class="bottom-nav" aria-label="Quick links">
+    <a href="#dashboard">Dashboard</a>
+    <a href="#my-bots">My Bots</a>
+    <a href="#host-a-bot">Host a Bot</a>
+    <a href="#wallet">Wallet</a>
+    <a href="#profile">Profile</a>
+  </nav>
+
+  <script>
+    // Copy payment number button (Wallet section)
+    document.querySelectorAll("[data-copy]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var text = btn.getAttribute("data-copy");
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(text).then(function () {
+            btn.textContent = "Copied ✓";
+            setTimeout(function () { btn.textContent = "Copy number"; }, 2000);
+          });
+        }
+      });
+    });
+
+    // Dax AI demo chat — canned replies only, no real AI backend
+    var form = document.getElementById("ai-form");
+    if (form) {
+      var log = document.getElementById("ai-log");
+      var input = document.getElementById("ai-input");
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var q = input.value.trim();
+        if (!q) return;
+        log.innerHTML += '<p class="chat-me">' + q.replace(/</g, "&lt;") + "</p>";
+        var reply = "Demo reply: I can help with coding — try asking about variables, functions, or the KES 50 payment check. (This is a demo panel, not a real AI backend yet.)";
+        if (/50|pay|wallet/i.test(q)) reply = "Demo reply: KES 50 pays for a whole week. In code: if (amountPaid >= 50) { unlock 1 week } else { ask for KES 50 }.";
+        if (/function|variable/i.test(q)) reply = "Demo reply: let pricePerWeek = 50; function total(weeks) { return weeks * pricePerWeek; } — total(2) is KES 100.";
+        log.innerHTML += '<p class="chat-ai">' + reply + "</p>";
+        input.value = "";
+        log.scrollTop = log.scrollHeight;
+      });
+    }
+
+    // Demo deploy buttons — honest message, no live pairing
+    document.querySelectorAll("[data-demo-deploy]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        alert("Demo workspace: this does not pair a live WhatsApp bot yet. Live hosting comes later.");
+      });
+    });
+  </script>
+</body>
+</html>

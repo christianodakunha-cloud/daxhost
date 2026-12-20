@@ -1,0 +1,1 @@
+{"author":"Dax (christianodakunha-cloud)","dependencies":{"ejs":"^3.1.10","express":"^4.19.2"},"description":"Dax Host — Dax's dark bot-hosting platform, built with Node.js, Express and EJS.","engines":{"node":">=18"},"keywords":["dax","hosting","express","ejs"],"license":"MIT","main":"server.js","name":"dax-host","scripts":{"start":"node server.js"},"version":"1.0.0"}

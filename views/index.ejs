@@ -1,0 +1,214 @@
+<%- include('partials/header') %>
+
+<!-- ================= Dashboard ================= -->
+<section id="dashboard" class="section hero">
+  <div class="hero-cloud" aria-hidden="true"></div>
+  <h1>Dax Host</h1>
+  <p class="tagline">Dax's dark bot-hosting platform — bots, web apps, wallet and more, all on one page.</p>
+  <p class="notice">⚠️ Demo workspace: bot hosting here manages demo copies only. It is <strong>not live WhatsApp hosting yet</strong>, and deploying a template does not pair a live bot.</p>
+  <div class="stats">
+    <div class="stat"><strong><%= myBots.length %></strong><span>My Bots</span></div>
+    <div class="stat"><strong><%= templates.length %></strong><span>Templates</span></div>
+    <div class="stat"><strong>KES <%= wallet.pricePerWeek %></strong><span>Per whole week</span></div>
+    <div class="stat"><strong><%= webApps.length %></strong><span>Web Apps</span></div>
+  </div>
+  <div class="hero-actions">
+    <a class="btn" href="#host-a-bot">Host a Bot</a>
+    <a class="btn btn-ghost" href="#wallet">Wallet — KES <%= wallet.pricePerWeek %>/week</a>
+  </div>
+</section>
+
+<!-- ================= My Bots ================= -->
+<section id="my-bots" class="section">
+  <h2>My Bots</h2>
+  <p class="muted">Your bots in the demo workspace. Live WhatsApp pairing is not connected yet.</p>
+  <div class="grid">
+    <% myBots.forEach(function (bot) { %>
+      <article class="card">
+        <h3>🤖 <%= bot.name %></h3>
+        <p class="status"><%= bot.status %></p>
+        <p><%= bot.note %></p>
+        <button class="btn" data-demo-deploy>Deploy (demo)</button>
+        <button class="btn btn-ghost" data-demo-deploy>Pair (demo)</button>
+      </article>
+    <% }); %>
+  </div>
+</section>
+
+<!-- ================= Dax AI ================= -->
+<section id="dax-ai" class="section">
+  <h2>Dax AI</h2>
+  <p class="muted">Dax AI helps with coding — learn, write code, debug, explain. This panel is a <strong>demo</strong> with sample replies; there is no real AI backend behind it yet.</p>
+  <div class="card chat-card">
+    <div id="ai-log" class="chat-log">
+      <p class="chat-ai">Hi, I'm Dax AI (demo). Ask me about variables, functions, or the KES 50 payment check.</p>
+    </div>
+    <form id="ai-form" class="chat-form">
+      <input id="ai-input" type="text" placeholder="Ask about coding…" autocomplete="off" />
+      <button class="btn" type="submit">Send</button>
+    </form>
+  </div>
+</section>
+
+<!-- ================= Host a Bot ================= -->
+<section id="host-a-bot" class="section">
+  <h2>Host a Bot</h2>
+  <p class="muted">Pick a template to add it to your demo workspace. Deploying here does <strong>not</strong> pair a live WhatsApp bot.</p>
+  <div class="grid">
+    <% templates.forEach(function (t) { %>
+      <article class="card <%= t.blocked ? 'card-blocked' : '' %>">
+        <h3><%= t.name %></h3>
+        <% if (t.blocked) { %>
+          <p class="warning">🛡️ Security warning — blocked template</p>
+        <% } %>
+        <p><%= t.note %></p>
+        <% if (t.blocked) { %>
+          <button class="btn" disabled>Deploy disabled</button>
+          <button class="btn btn-ghost" disabled>Pair disabled</button>
+        <% } else { %>
+          <button class="btn" data-demo-deploy>Deploy (demo)</button>
+          <button class="btn btn-ghost" data-demo-deploy>Pair (demo)</button>
+        <% } %>
+      </article>
+    <% }); %>
+  </div>
+</section>
+
+<!-- ================= My Web Apps ================= -->
+<section id="web-apps" class="section">
+  <h2>My Web Apps</h2>
+  <div class="grid">
+    <% webApps.forEach(function (app) { %>
+      <article class="card">
+        <h3><%= app.name %></h3>
+        <p class="status"><%= app.status %></p>
+        <p><%= app.note %></p>
+      </article>
+    <% }); %>
+  </div>
+</section>
+
+<!-- ================= Git Web Service ================= -->
+<section id="git" class="section">
+  <h2>Git Web Service</h2>
+  <div class="card">
+    <p>Deploy web apps from GitHub, like the Dax Portfolio:</p>
+    <ol>
+      <li>Push your code to a GitHub repository.</li>
+      <li>On Render: New → Web Service → connect the repo.</li>
+      <li>Build command <code>npm install</code>, start command <code>npm start</code>.</li>
+    </ol>
+    <p class="muted">Dax on GitHub: <a href="https://github.com/christianodakunha-cloud">github.com/christianodakunha-cloud</a></p>
+  </div>
+</section>
+
+<!-- ================= Tutorials ================= -->
+<section id="tutorials" class="section">
+  <h2>Tutorials</h2>
+  <div class="grid">
+    <% tutorials.forEach(function (t) { %>
+      <article class="card">
+        <h3><%= t.title %></h3>
+        <p><%= t.note %></p>
+      </article>
+    <% }); %>
+  </div>
+</section>
+
+<!-- ================= Recovery ================= -->
+<section id="recovery" class="section">
+  <h2>Recovery</h2>
+  <div class="card">
+    <p>Lost access to a bot or web app in your workspace?</p>
+    <p class="muted">Recovery tools are part of the demo workspace for now. Keep your GitHub and Render logins safe — never share passwords or tokens with anyone.</p>
+    <button class="btn btn-ghost" data-demo-deploy>Start recovery (demo)</button>
+  </div>
+</section>
+
+<!-- ================= Notifications ================= -->
+<section id="notifications" class="section">
+  <h2>Notifications</h2>
+  <div class="grid">
+    <% notifications.forEach(function (n) { %>
+      <article class="card">
+        <h3>🔔 <%= n.title %></h3>
+        <p><%= n.note %></p>
+      </article>
+    <% }); %>
+  </div>
+</section>
+
+<!-- ================= Wallet ================= -->
+<section id="wallet" class="section">
+  <h2>Wallet</h2>
+  <div class="card wallet-card">
+    <p class="price">KES <%= wallet.pricePerWeek %> <span>for a whole week</span></p>
+    <p>Pay to this number:</p>
+    <p class="pay-number"><%= wallet.paymentNumber %></p>
+    <button class="btn" data-copy="<%= wallet.paymentNumber %>">Copy number</button>
+    <p class="muted">Payments are checked manually — there is no automatic M-Pesa confirmation yet. After paying, your week is unlocked once the payment is confirmed.</p>
+  </div>
+</section>
+
+<!-- ================= Refer & Earn ================= -->
+<section id="refer" class="section">
+  <h2>Refer &amp; Earn</h2>
+  <div class="card">
+    <p>Invite friends to Dax Host and earn credit when they pay for a week.</p>
+    <p class="muted">Referral tracking is a demo for now — share the Dax Host link and tell friends to mention your name when they pay.</p>
+  </div>
+</section>
+
+<!-- ================= Profile ================= -->
+<section id="profile" class="section">
+  <h2>Profile</h2>
+  <div class="card">
+    <h3>Dax / Cristiano</h3>
+    <p class="status">Owner of Dax Host</p>
+    <p>Building Dax Host, DAX-MD, Dax AI and learning to code — one project at a time.</p>
+    <p class="muted">GitHub: <a href="https://github.com/christianodakunha-cloud">christianodakunha-cloud</a></p>
+  </div>
+</section>
+
+<!-- ================= Bible ================= -->
+<section id="bible" class="section">
+  <h2>Bible</h2>
+  <div class="card">
+    <h3>Verse of the day</h3>
+    <blockquote>“<%= verseOfDay.text %>”</blockquote>
+    <p class="status"><%= verseOfDay.ref %></p>
+    <p class="muted">Browse the King James Version books:</p>
+    <div class="chips">
+      <% bibleBooks.forEach(function (book) { %>
+        <span class="chip"><%= book %></span>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Hymnals ================= -->
+<section id="hymnals" class="section">
+  <h2>Christian Hymnals</h2>
+  <p class="muted">Classic public-domain hymns to sing and learn.</p>
+  <div class="grid">
+    <% hymns.forEach(function (hymn) { %>
+      <article class="card"><h3>🎵 <%= hymn %></h3></article>
+    <% }); %>
+  </div>
+</section>
+
+<!-- ================= Movies & Songs ================= -->
+<section id="movies-songs" class="section">
+  <h2>Movies &amp; Songs</h2>
+  <p class="muted">Free and legal sources only — nothing pirated.</p>
+  <div class="grid">
+    <% moviesSongs.forEach(function (item) { %>
+      <article class="card">
+        <h3><%= item.name %></h3>
+        <p><%= item.note %></p>
+      </article>
+    <% }); %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
